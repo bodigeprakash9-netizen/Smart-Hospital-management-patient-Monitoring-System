@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Smart Hospital System</title>
+    <style>
+      body {
+        font-family: Arial;
+        margin: 0;
+        background: #f4f7fb;
+      }
+
+      header {
+        background: #2c3e50;
+        color: white;
+        padding: 15px;
+        text-align: center;
+      }
+
+      nav {
+        display: flex;
+        justify-content: center;
+        gap: 10px;
+        background: #34495e;
+        padding: 10px;
+      }
+
+      nav button {
+        padding: 10px;
+        border: none;
+        background: #1abc9c;
+        color: white;
+        cursor: pointer;
+      }
+
+      section {
+        display: none;
+        padding: 20px;
+      }
+
+      section.active {
+        display: block;
+      }
+
+      input {
+        margin: 5px;
+        padding: 8px;
+      }
+
+      button {
+        margin: 5px;
+        padding: 8px 12px;
+      }
+
+      ul {
+        margin-top: 10px;
+      }
+    </style>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <h1>🏥 Smart Hospital Management System</h1>
+    </header>
+
+    <nav>
+      <button onclick="showSection('register')">Register Patient</button>
+      <button onclick="showSection('appointment')">Appointments</button>
+      <button onclick="showSection('dashboard')">Doctor Dashboard</button>
+      <button onclick="showSection('monitor')">Monitoring</button>
+      <button onclick="showSection('billing')">Billing</button>
+    </nav>
+
+    <!-- Patient Registration -->
+    <section id="register" class="active">
+      <h2>Patient Registration</h2>
+      <input type="text" id="name" placeholder="Patient Name" />
+      <input type="number" id="age" placeholder="Age" />
+      <input type="text" id="disease" placeholder="Disease" />
+      <button onclick="registerPatient()">Register</button>
+
+      <ul id="patientList"></ul>
+    </section>
+
+    <!-- Appointment -->
+    <section id="appointment">
+      <h2>Appointment Scheduling</h2>
+      <input type="text" id="patientName" placeholder="Patient Name" />
+      <input type="date" id="date" />
+      <button onclick="bookAppointment()">Book</button>
+
+      <ul id="appointmentList"></ul>
+    </section>
+
+    <!-- Doctor Dashboard -->
+    <section id="dashboard">
+      <h2>Doctor Dashboard</h2>
+      <div id="dashboardData"></div>
+    </section>
+
+    <!-- Monitoring -->
+    <section id="monitor">
+      <h2>Real-time Monitoring</h2>
+      <p>Heart Rate: <span id="heartRate">--</span> bpm</p>
+      <p>Temperature: <span id="temp">--</span> °C</p>
+      <button onclick="startMonitoring()">Start Monitoring</button>
+    </section>
+
+    <!-- Billing -->
+    <section id="billing">
+      <h2>Billing & Reports</h2>
+      <input type="text" id="billName" placeholder="Patient Name" />
+      <input type="number" id="amount" placeholder="Amount" />
+      <button onclick="generateBill()">Generate Bill</button>
+
+      <ul id="billList"></ul>
+    </section>
+
+    <script src="script.js"></script>
+  </body>
+</html>
